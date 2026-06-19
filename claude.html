@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PrintCraft — Printing Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Courier+Prime&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#18130f;
+  --off:#f5f0e8;
+  --warm:#ede5d5;
+  --red:#bf3b1e;
+  --red2:#9c2e14;
+  --muted:#7a6f65;
+  --white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--ink);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(24,19,15,0.12);background:rgba(245,240,232,0.95);backdrop-filter:blur(6px)}
+.logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:-0.3px}
+.logo sup{font-family:'Courier Prime',monospace;font-size:0.55rem;color:var(--red);vertical-align:super;letter-spacing:0.1em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;letter-spacing:0.05em}
+.nav-links a:hover{color:var(--ink)}
+.nav-btn{font-family:'Courier Prime',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;background:var(--ink);color:var(--off);padding:0.5rem 1.2rem;text-decoration:none;transition:background 0.2s}
+.nav-btn:hover{background:var(--red)}
+
+/* HERO */
+.hero{padding:9rem 6% 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;min-height:95vh;border-bottom:1px solid rgba(24,19,15,0.1)}
+.hero-left{}
+.hero-stamp{font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:2rem;display:flex;align-items:center;gap:0.75rem}
+.hero-stamp::before{content:'';display:inline-block;width:24px;height:1px;background:var(--red)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(3.2rem,6vw,5rem);line-height:1.05;letter-spacing:-1px;color:var(--ink);margin-bottom:2rem}
+.hero h1 i{font-style:italic;color:var(--red)}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.9;max-width:380px;font-weight:300;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-solid{font-family:'Courier Prime',monospace;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:var(--off);padding:0.85rem 1.8rem;text-decoration:none;display:inline-block;transition:background 0.2s}
+.btn-solid:hover{background:var(--red)}
+.btn-ghost{font-family:'Courier Prime',monospace;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);padding:0.85rem 1.8rem;text-decoration:none;display:inline-block;transition:all 0.2s}
+.btn-ghost:hover{background:var(--ink);color:var(--off)}
+.hero-right{padding-bottom:0.5rem}
+.hero-aside-label{font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;border-top:1px solid rgba(24,19,15,0.15);padding-top:1.5rem}
+.hero-list{list-style:none}
+.hero-list li{font-size:0.9rem;color:var(--ink);padding:0.7rem 0;border-bottom:1px solid rgba(24,19,15,0.1);display:flex;justify-content:space-between;align-items:center}
+.hero-list li span{font-family:'Courier Prime',monospace;font-size:0.7rem;color:var(--red)}
+.hero-note{margin-top:2rem;font-size:0.8rem;color:var(--muted);font-weight:300;line-height:1.8;border-left:2px solid var(--red);padding-left:1rem}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-top:1px solid rgba(24,19,15,0.12);border-bottom:1px solid rgba(24,19,15,0.12);padding:0.6rem 0;background:var(--warm)}
+.marquee-track{display:flex;gap:0;animation:roll 30s linear infinite;width:max-content}
+.marquee-track span{font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink);padding:0 2.5rem;opacity:0.6}
+.marquee-track span.dot{opacity:1;color:var(--red);padding:0}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES */
+.services{padding:6rem 6%}
+.section-top{margin-bottom:4rem;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:end}
+.section-kicker{font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.section-h{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.1;color:var(--ink)}
+.section-body{font-size:0.95rem;color:var(--muted);line-height:1.9;font-weight:300;align-self:end}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(24,19,15,0.12)}
+.svc-item{padding:2rem 2rem 2.5rem;border-right:1px solid rgba(24,19,15,0.12);border-bottom:1px solid rgba(24,19,15,0.12)}
+.svc-item:nth-child(3n){border-right:none}
+.svc-item:nth-child(4),.svc-item:nth-child(5),.svc-item:nth-child(6){border-bottom:none}
+.svc-num{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--red);letter-spacing:0.1em;margin-bottom:1.5rem;display:block}
+.svc-item h3{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:0.75rem;color:var(--ink)}
+.svc-item p{font-size:0.82rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* PULLQUOTE */
+.pullquote{background:var(--ink);color:var(--off);padding:6rem 6%;text-align:center}
+.pullquote blockquote{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-style:italic;line-height:1.3;max-width:780px;margin:0 auto 2rem;color:var(--off)}
+.pullquote cite{font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,240,232,0.4)}
+
+/* PROCESS */
+.process{padding:6rem 6%;background:var(--warm);border-top:1px solid rgba(24,19,15,0.1)}
+.process .section-top{margin-bottom:3rem}
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(24,19,15,0.15)}
+.process-step{padding:2.5rem 1.5rem 2rem 0;border-right:1px solid rgba(24,19,15,0.15)}
+.process-step:last-child{border-right:none}
+.pstep-num{font-family:'Courier Prime',monospace;font-size:2.5rem;color:rgba(24,19,15,0.08);line-height:1;margin-bottom:1.2rem;display:block}
+.process-step h4{font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:0.5rem;color:var(--ink)}
+.process-step p{font-size:0.8rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* TESTIMONIALS */
+.testimonials{padding:6rem 6%}
+.testi-grid{margin-top:3.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem}
+.testi{padding:0}
+.testi p{font-family:'DM Serif Display',serif;font-size:1.05rem;font-style:italic;line-height:1.7;color:var(--ink);margin-bottom:1.5rem}
+.testi footer{display:flex;flex-direction:column;gap:0.2rem}
+.testi footer strong{font-size:0.8rem;font-weight:500;color:var(--ink)}
+.testi footer span{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.testi-rule{width:2rem;height:2px;background:var(--red);margin-bottom:1.5rem}
+
+/* CTA */
+.cta{border-top:1px solid rgba(24,19,15,0.12);padding:6rem 6%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem}
+.cta h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;color:var(--ink)}
+.cta-right{display:flex;flex-direction:column;gap:1.5rem}
+.cta-right p{font-size:0.95rem;color:var(--muted);font-weight:300;line-height:1.9}
+.cta-right a{align-self:flex-start}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(24,19,15,0.12);background:var(--ink);padding:2.5rem 6%;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .logo{color:var(--off)}
+footer nav{display:flex;gap:2rem}
+footer nav a{font-size:0.75rem;color:rgba(245,240,232,0.4);text-decoration:none;letter-spacing:0.05em}
+footer nav a:hover{color:var(--off)}
+footer p{font-family:'Courier Prime',monospace;font-size:0.65rem;color:rgba(245,240,232,0.3);letter-spacing:0.1em}
+
+@media(max-width:800px){
+  .hero,.cta{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .svc-item:nth-child(2n){border-right:none}
+  .svc-item:nth-child(4),.svc-item:nth-child(5){border-bottom:1px solid rgba(24,19,15,0.12)}
+  .svc-item:last-child{border-bottom:none}
+  .process-row,.testi-grid{grid-template-columns:1fr}
+  .process-step{border-right:none;border-bottom:1px solid rgba(24,19,15,0.15)}
+  .section-top{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">PrintCraft<sup>™</sup></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Work</a></li>
+    <li><a href="#contact" class="nav-btn">Get a quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-stamp">Est. 2009 &mdash; Local print shop</div>
+    <h1>We print<br>things that<br><i>matter.</i></h1>
+    <p class="hero-desc">Business cards that don't end up in the bin. Banners people actually stop to read. Print that carries your name well.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-solid">Get a quote</a>
+      <a href="#services" class="btn-ghost">See what we do</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-aside-label">Popular this month</div>
+    <ul class="hero-list">
+      <li>Business cards (500 pcs) <span>From 99</span></li>
+      <li>A5 Flyers (1000 pcs) <span>From 99</span></li>
+      <li>Pull-up banners <span>From 99</span></li>
+      <li>Custom t-shirts (12 pcs) <span>From 99</span></li>
+      <li>Sticker sheets <span>From 99</span></li>
+    </ul>
+    <p class="hero-note">Same-day turnaround available for most products. Call us before 10am and we'll make it happen.</p>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Business cards</span><span class="dot">—</span>
+    <span>Flyers</span><span class="dot">—</span>
+    <span>Brochures</span><span class="dot">—</span>
+    <span>Banners</span><span class="dot">—</span>
+    <span>Custom apparel</span><span class="dot">—</span>
+    <span>Stickers</span><span class="dot">—</span>
+    <span>Posters</span><span class="dot">—</span>
+    <span>Packaging</span><span class="dot">—</span>
+    <span>Photo prints</span><span class="dot">—</span>
+    <span>Signage</span><span class="dot">—</span>
+    <span>Business cards</span><span class="dot">—</span>
+    <span>Flyers</span><span class="dot">—</span>
+    <span>Brochures</span><span class="dot">—</span>
+    <span>Banners</span><span class="dot">—</span>
+    <span>Custom apparel</span><span class="dot">—</span>
+    <span>Stickers</span><span class="dot">—</span>
+    <span>Posters</span><span class="dot">—</span>
+    <span>Packaging</span><span class="dot">—</span>
+    <span>Photo prints</span><span class="dot">—</span>
+    <span>Signage</span><span class="dot">—</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-top">
+    <div>
+      <div class="section-kicker">What we print</div>
+      <div class="section-h">Every format,<br>done right.</div>
+    </div>
+    <p class="section-body">We've been printing for local businesses, startups, and events since 2009. No minimum orders, no ridiculous markups, and someone always answers the phone.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-item">
+      <span class="svc-num">01</span>
+      <h3>Business Cards</h3>
+      <p>Standard, premium or luxe stock. Gloss, matte, soft-touch or spot UV. Single or double-sided. We'll make sure they feel as good as they look.</p>
+    </div>
+    <div class="svc-item">
+      <span class="svc-num">02</span>
+      <h3>Flyers & Brochures</h3>
+      <p>A5, A4, DL, tri-fold. Single-sheet or multi-page. Fast turnaround for events, promotions, menus, or anything that needs to be in people's hands quickly.</p>
+    </div>
+    <div class="svc-item">
+      <span class="svc-num">03</span>
+      <h3>Banners & Signage</h3>
+      <p>Pull-up banners, mesh, vinyl, fabric. Built for trade shows, shopfronts, events, and outdoor advertising. Wind and weather tested.</p>
+    </div>
+    <div class="svc-item">
+      <span class="svc-num">04</span>
+      <h3>Custom Apparel</h3>
+      <p>Screen printing and embroidery on t-shirts, hoodies, caps, and aprons. Uniform runs for small businesses or bulk orders for events.</p>
+    </div>
+    <div class="svc-item">
+      <span class="svc-num">05</span>
+      <h3>Stickers & Labels</h3>
+      <p>Die-cut, kiss-cut, roll or sheet. Waterproof, UV-resistant, or plain paper. Custom shapes and sizes with no setup fee on most orders.</p>
+    </div>
+    <div class="svc-item">
+      <span class="svc-num">06</span>
+      <h3>Photo & Art Prints</h3>
+      <p>Large-format prints for studios, homes, and exhibitions. Archival inks on professional media, sized exactly how you need them.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pullquote">
+  <blockquote>"If it's going out into the world with your name on it, it needs to look like you meant it."</blockquote>
+  <cite>PrintCraft, since 2009</cite>
+</div>
+
+<section class="process" id="process">
+  <div class="section-top">
+    <div>
+      <div class="section-kicker">How it works</div>
+      <div class="section-h">Simple start<br>to finish.</div>
+    </div>
+    <p class="section-body">No complicated portals, no mystery pricing. Send us what you've got and we'll take it from there.</p>
+  </div>
+  <div class="process-row">
+    <div class="process-step">
+      <span class="pstep-num">01</span>
+      <h4>Send your files</h4>
+      <p>Email, WhatsApp, Dropbox — however is easiest. PDF, AI, PSD, or even a rough idea. We'll sort it.</p>
+    </div>
+    <div class="process-step">
+      <span class="pstep-num">02</span>
+      <h4>We quote you</h4>
+      <p>You get a clear price with no hidden extras. Approve it and we go to print.</p>
+    </div>
+    <div class="process-step">
+      <span class="pstep-num">03</span>
+      <h4>We print & check</h4>
+      <p>Every order is proofed before it ships. If something's off, we catch it here — not when it's in your hands.</p>
+    </div>
+    <div class="process-step">
+      <span class="pstep-num">04</span>
+      <h4>Pickup or delivery</h4>
+      <p>Collect from our shop or we'll courier it to you. Most orders ready within 2–3 working days.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="section-top">
+    <div>
+      <div class="section-kicker">Clients</div>
+      <div class="section-h">A few things<br>people have said.</div>
+    </div>
+    <p class="section-body">We're proud to work with small businesses, charities, photographers, restaurants, and everyone in between.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="testi-rule"></div>
+      <p>"Ordered business cards on a Tuesday, had them Wednesday morning. Quality was genuinely better than stuff I've paid twice as much for elsewhere."</p>
+      <footer>
+        <strong>Maria Santos</strong>
+        <span>Founder, Lumio Studio</span>
+      </footer>
+    </div>
+    <div class="testi">
+      <div class="testi-rule"></div>
+      <p>"They noticed a bleed issue in my file before printing and fixed it without me even asking. That kind of attention is rare."</p>
+      <footer>
+        <strong>James Rivera</strong>
+        <span>Marketing Lead, Apex</span>
+      </footer>
+    </div>
+    <div class="testi">
+      <div class="testi-rule"></div>
+      <p>"We've used PrintCraft for every market stall, pop-up, and event for three years. Consistent, affordable, and the team actually knows what they're doing."</p>
+      <footer>
+        <strong>Lena Park</strong>
+        <span>Bloom Ceramics</span>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready when<br>you are.</h2>
+  <div class="cta-right">
+    <p>Drop us a line with what you need — product, quantity, deadline — and we'll get back to you with a price, usually within a couple of hours during business hours.</p>
+    <a href="mailto:hello@printcraft.com" class="btn-solid">Email us a brief</a>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="logo">PrintCraft<sup style="font-size:0.45rem;color:rgba(245,240,232,0.4)">™</sup></a>
+  <p>© 2026 — All rights reserved</p>
+  <nav>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+</body>
+</html>
